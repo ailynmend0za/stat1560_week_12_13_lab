@@ -1,4 +1,4 @@
-# loading reusable bike-share functions from project root
+# loading reusable bike-share functions from project
 source("bike_functions.R")
 
 # using clean_sample_bike()
@@ -25,7 +25,7 @@ stopifnot(
   bike_clean$hour[1] == 9L
 )
 
-#t testing estimate_arrival_rates() and resolve_na_rates() 
+# testing estimate_arrival_rates() and resolve_na_rates() 
 # on a tiny 2-day window
 # for 2 days (48 hours)
 # (2022-02-16 00:00:00 to 2022-02-18 00:00:00)
@@ -70,7 +70,7 @@ stopifnot(
 # A has rate 3 at hour 9
 # B has rate 1 at hour 9
 # with 4 bikes total: 3 bikes at A, 1 bike at B
-toy_rates <- data.frame(
+new_tiny_rates <- data.frame(
   origin      = c("A", "B"),
   destination = c("B", "A"),
   hour        = c(9L, 9L),
@@ -78,7 +78,7 @@ toy_rates <- data.frame(
   stringsAsFactors = FALSE
 )
 demand_inv <- make_demand_placement(stations_two, fleet_size = 4L, 
-                                    rates = toy_rates)
+                                    rates = new_tiny_rates)
 stopifnot(
   sum(demand_inv) == 4L,
   identical(demand_inv, c(A = 3L, B = 1L))
