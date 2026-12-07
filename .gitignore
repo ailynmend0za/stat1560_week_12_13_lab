@@ -53,3 +53,9 @@ rsconnect/
 src/*.o
 src/*.so
 src/*.dll
+
+# Project outputs and OS files
+results/
+*.csv
+*.png
+.DS_Store
